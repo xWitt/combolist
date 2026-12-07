@@ -1,0 +1,28 @@
+{
+  "name": "Combolist AdGuard, HaGeZi Pro++, OISD Big, Steven Black",
+  "sources": [
+    {
+      "name": "AdGuard DNS filter",
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt"
+    },
+    {
+      "name": "HaGeZi's Pro++ Blocklist",
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_51.txt"
+    },
+    {
+      "name": "OISD Blocklist Big",
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt"
+    },
+    {
+      "name": "Steven Black's List",
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_33.txt"
+    }
+  ],
+  "transformations": [
+    "RemoveComments",
+    "Compress",
+    "Deduplicate",
+    "TrimLines",
+    "ValidateAllowIpAndPublicSuffix"
+  ]
+}
