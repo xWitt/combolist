@@ -1,0 +1,36 @@
+name: Combolist
+
+on:
+  schedule:
+    - cron: '0 3,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Down
+        uses: actions/checkout@v4
+
+      - name: Install
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run
+        run: |
+          npm install -g @adguard/hostlist-compiler
+          hostlist-compiler -c config.json -o combolist.txt
+
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add combolist.txt
+          if ! git diff --cached --quiet; then
+            git commit --amend --no-edit
+            git push --force
+          fi
